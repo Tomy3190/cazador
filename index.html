@@ -10,9 +10,10 @@
 <h1 id="titulo"></h1><p id="fecha"></p>
 <div id="v-inicio">
 <section class="box hero"><div class="row"><button id="avatar" class="auto big" aria-label="Cambiar personaje"></button><div><input id="nombre" aria-label="Nombre" placeholder="Nombre de tu héroe"><p id="nivel"></p></div><div class="big auto" id="rango" style="flex:none" aria-label="Rango"></div></div>
-<progress id="xp" aria-label="Experiencia"></progress><p id="falta"></p><p id="racha"></p><details><summary>Atributos y foto</summary><div id="attr"></div>
+<progress id="xp" aria-label="Experiencia"></progress><p id="falta"></p><p id="racha"></p><div id="mascota"><button type="button" id="perro" class="auto" aria-label="Acariciar a la mascota"><img src="img/perro.webp" alt="Tu mascota"></button><div><input id="pnombre" maxlength="20" placeholder="Nombre de tu mascota" aria-label="Nombre de la mascota"><p id="pdice" aria-live="polite"></p></div></div>
+<details id="msj"><summary>💌 Mandar mensaje a mi pareja</summary><div class="row" id="rapidos" style="flex-wrap:wrap"></div><form id="fmsj" class="row"><input id="mtexto" maxlength="120" required placeholder="Escribe algo" aria-label="Mensaje"><button class="main auto">Enviar</button></form></details>
+<details><summary>Atributos y foto</summary><div id="attr"></div>
 <div class="row" style="margin-top:.6rem;flex-wrap:wrap"><button id="subir" class="auto main" type="button">Subir foto</button><input id="archivo" type="file" accept="image/*" hidden><button id="sinfoto" class="auto" type="button">Quitar foto</button></div><p id="fe" role="alert"></p></details></section>
-<section class="box" id="mascota"><button type="button" id="perro" class="auto" aria-label="Acariciar a la mascota"><img src="img/perro.webp" alt="Tu mascota"></button><div><input id="pnombre" maxlength="20" placeholder="Nombre de tu mascota" aria-label="Nombre de la mascota"><p id="pdice"></p></div></section>
 <section class="box" id="prox"></section>
 <section class="box"><h2>Misión diaria</h2><div id="misiones"></div></section>
 <div hidden class="grid" id="resumen" style="margin-top:.9rem"></div>

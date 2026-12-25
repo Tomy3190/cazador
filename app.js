@@ -172,7 +172,7 @@ function sube(){
 if(!mio||!d.unido||!(d.nombre||'').trim())return;
 const t=todo(),entre=(a,b)=>t.filter(o=>o.x.f>=a&&(!b||o.x.f<b)).reduce((s,o)=>s+o.xp,0),hist={};
 for(let i=1;i<=4;i++)hist[lunes(i)]=entre(lunes(i),lunes(i-1));
-const v={n:d.nombre.trim().slice(0,30),av:d.av||0,dia:hoy(),he:d.estudio.filter(x=>x.ok&&x.f===hoy()).reduce((s,x)=>s+x.v,0),an:d.animo||null,pr:d.reto||null,f:d.foto||'',pc:d.premios.filter(x=>x.tipo).map(x=>({id:x.id,t:x.t,c:x.c,tipo:x.tipo})),ap:aportes(),g:d.gremio||'',sem:lunes(),xp:entre(lunes()),tot:total(),est:d.estudio.filter(x=>x.ok&&x.f>=lunes()).reduce((s,x)=>s+x.v,0),hist},j=JSON.stringify(v);
+const v={n:d.nombre.trim().slice(0,30),av:d.av||0,dia:hoy(),he:d.estudio.filter(x=>x.ok&&x.f===hoy()).reduce((s,x)=>s+x.v,0),an:d.animo||null,pr:d.reto||null,f:d.foto||'',pc:d.premios.filter(x=>x.tipo).map(x=>({id:x.id,t:x.t,c:x.c,tipo:x.tipo})),ap:aportes(),msg:d.msg||null,pet:d.perro?{n:d.perro,t:d.perroT||0}:null,mi:misiones(),g:d.gremio||'',sem:lunes(),xp:entre(lunes()),tot:total(),est:d.estudio.filter(x=>x.ok&&x.f>=lunes()).reduce((s,x)=>s+x.v,0),hist},j=JSON.stringify(v);
 if(j===enviado)return;enviado=j;
 cola=cola.then(()=>mio.set(v)).catch(()=>{enviado='';$('duelo-estado').textContent='No se pudo guardar tu puntaje. Revisa las reglas de Firebase.'})}
 function equipo(){
@@ -338,7 +338,7 @@ l.forEach((x,i)=>{const li=el('li'),av=el('div');av.innerHTML=cara(x.av,40);av.f
 li.append(el('b',(i+1)+'°'),av,insignia(rangoDe(Number(x.tot)||0),true),el('span',String(x.n).slice(0,30)+(x.id===yo?' (tú)':'')+(x.g?' · Gremio '+String(x.g).slice(0,3):'')),el('b',x.xp+' XP'));if(x.id!==yo){const b=btn('💪',()=>{d.animo={para:x.id,t:Date.now()};save();sube();ofrecerAviso('Ánimo enviado')});b.setAttribute('aria-label','Enviar ánimo');li.append(b)}$('duelo').append(li)});
 for(const x of filas)if(x.id!==yo&&x.an&&x.an.para===yo&&x.an.t>(d.animoVisto||0)){d.animoVisto=x.an.t;save();ofrecerAviso('💪 '+String(x.n).slice(0,30)+' te manda ánimo')}
 aviso(l.length<2?'Todavía falta tu pareja.':'XP ganada desde el lunes.');
-equipo();if(a==='inicio')inicio();if(a==='premios')premios()},e=>aviso('No pude cargar el ranking ('+e.code+'). Revisa las reglas de Firebase.'))
+equipo();mascota();if(a==='inicio')inicio();if(a==='premios')premios()},e=>aviso('No pude cargar el ranking ('+e.code+'). Revisa las reglas de Firebase.'))
 }catch(e){aviso('No pude conectar ('+(e.code||e.message)+').')}
 })();
 
@@ -382,9 +382,22 @@ const g=btn('Guardar',()=>{if(!t.value.trim()||!v.checkValidity()||!(+v.value>0)
 li.style.flexWrap='wrap';li.replaceChildren(t,v,g,btn('Cancelar',()=>draw(),'auto'))}
 if(a==='estudio')draw();
 
-function mascota(){const n=(hecho('estudio')>=30)+(hecho('ejercicio')>=20)+d.gastos.some(x=>x.f===hoy());
-if(document.activeElement!==$('pnombre'))$('pnombre').value=d.perro||'';
-$('pdice').textContent=['¡Guau! ¿Partimos con la primera misión?','¡Bien! Van 1 de 3 misiones.','¡Vamos! Solo falta una.','¡Guau guau! Misiones de hoy completas 🎉'][n]}
-$('pnombre').oninput=e=>{d.perro=e.target.value;save()};
-$('perro').onclick=()=>{const p=$('perro');p.classList.remove('salta');void p.offsetWidth;p.classList.add('salta');vibrar(30);$('pdice').textContent='❤️ '+(d.perro||'Tu mascota')+' mueve la cola.'};
+function misiones(){return(hecho('estudio')>=30)+(hecho('ejercicio')>=20)+d.gastos.some(x=>x.f===hoy())}
+function pareja(){return filas.find(x=>x.id!==yo)}
+function mascota(){const n=misiones(),p=pareja();
+// el nombre compartido es el último que escribió cualquiera de los dos
+const suyo=p&&p.pet,nombre=suyo&&(Number(suyo.t)||0)>(d.perroT||0)?String(suyo.n).slice(0,20):d.perro||'';
+if(document.activeElement!==$('pnombre'))$('pnombre').value=nombre;
+let t=['¡Guau! ¿Partimos con la primera misión?','¡Bien! Van 1 de 3 misiones.','¡Vamos! Solo falta una.','¡Guau guau! Cumpliste tus misiones 🎉'][n];
+if(p){const s=p.dia===hoy()?Number(p.mi)||0:0;t=n===3&&s===3?'¡Guau guau! Los dos cumplieron hoy 🎉🎉':'Tú '+n+'/3 · '+String(p.n||'Pareja').slice(0,30)+' '+s+'/3'}
+const m=p&&p.msg;
+if(m&&m.t){t='💌 '+String(p.n||'Pareja').slice(0,30)+': '+String(m.t).slice(0,120)+' ('+new Date(Number(m.id)||0).toLocaleString('es-CL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+')';
+if((Number(m.id)||0)>(d.visto||0)){d.visto=Number(m.id);save();ofrecerAviso('💌 Tienes un mensaje nuevo')}}
+$('pdice').textContent=t}
+function enviarMsj(t){t=t.trim().slice(0,120);if(!t)return;d.msg={t,id:Date.now()};save();sube();$('mtexto').value='';$('msj').open=false;
+ofrecerAviso(d.unido?'Mensaje guardado, le llegará al abrir la app 💌':'Para que le llegue, únete al duelo')}
+for(const t of ['Te quiero ❤️','¡Tú puedes! 💪','¿Estudiamos? 📚','Te extraño 🥺'])$('rapidos').append(btn(t,()=>enviarMsj(t),'auto'));
+$('fmsj').onsubmit=e=>{e.preventDefault();enviarMsj($('mtexto').value)};
+$('pnombre').oninput=e=>{d.perro=e.target.value;d.perroT=Date.now();save()};
+$('perro').onclick=()=>{const p=$('perro');p.classList.remove('salta');void p.offsetWidth;p.classList.add('salta');vibrar(30);$('pdice').textContent='❤️ '+($('pnombre').value||'Tu mascota')+' mueve la cola.'};
 mascota();
