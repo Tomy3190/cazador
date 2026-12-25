@@ -52,7 +52,7 @@ $('avatar').innerHTML=pixel(AV[(d.av||0)%AV.length],Math.min(5,Math.floor((n-1)/
 if(d.foto){const im=el('img');im.src=d.foto;im.alt='';im.width=im.height=72;im.style.cssText='display:block;object-fit:cover;border-radius:12px';$('avatar').replaceChildren(im)}
 $('sinfoto').hidden=!d.foto;$('nivel').textContent='Nivel '+n+', '+num(total())+' XP en total';$('rango').replaceChildren(insignia(Math.min(5,Math.floor((n-1)/5))));
 $('xp').max=n*100;$('xp').value=xp;$('falta').textContent='Faltan '+(n*100-xp)+' XP para el nivel '+(n+1);
-if(d.niv&&n>d.niv){$('upt').textContent='Ahora eres nivel '+n+'.';$('up').showModal()}
+if(d.niv&&n>d.niv){$('upt').textContent='Ahora eres nivel '+n+'.';$('up').showModal();festejar();vibrar([80,50,80])}
 if(n!==d.niv){d.niv=n;local();nube()}
 const P=d.p,libres=(n-1)*3-P.f-P.i-P.v;$('attr').textContent='';
 if(libres>0)$('attr').parentNode.open=true;
@@ -197,11 +197,11 @@ if(!pe){const b=btn('Pelear (energía: '+energia+')',()=>{d.gastada=(d.gastada||
 const turno=(dano,cura,txt)=>{
 if(dano){const j=$('edib');j.classList.remove('golpe');void j.offsetWidth;j.classList.add('golpe')}
 pe.e=Math.max(0,pe.e-dano);pe.y=Math.min(yo.vida,pe.y+cura);
-if(!pe.e){const premio=20+et*5;d.etapa=et+1;d.botin=(d.botin||0)+premio;delete d.pelea;save();$('pelea').textContent='¡Venciste a '+nom+'! Ganas '+premio+' monedas.';draw();return}
+if(!pe.e){const premio=20+et*5;d.etapa=et+1;const cofre=5+Math.floor(Math.random()*26);d.botin=(d.botin||0)+premio+cofre;delete d.pelea;save();$('pelea').textContent='¡Venciste a '+nom+'! Ganas '+premio+' monedas y el cofre trae '+cofre+' más.';draw();vibrar([60,40,120]);flota('🎁 +'+cofre);return}
 const golpe=Math.round((6+et*4)*(.8+Math.random()*.4));pe.y=Math.max(0,pe.y-golpe);
 $('pelea').textContent=txt+' El enemigo te quita '+golpe+'.';
 if(!pe.y){delete d.pelea;$('pelea').textContent='Te derrotaron. Completa más tareas, reparte puntos y vuelve.'}
-save();draw()};
+save();draw();if(dano){flota('-'+dano);vibrar(40)}};
 const g=btn('Golpe',()=>{const v=Math.round(yo.golpe*(.8+Math.random()*.4));turno(v,0,'Pegas '+v+'.')},'main w');
 const h=btn('Hechizo ('+pe.h+')',()=>{pe.h--;turno(yo.magia,0,'Tu hechizo hace '+yo.magia+'.')},'');
 const c=btn('Curar ('+pe.c+')',()=>{pe.c--;turno(0,yo.cura,'Recuperas vida.')},'');
@@ -317,3 +317,24 @@ equipo();if(a==='inicio')inicio();if(a==='premios')premios()},e=>aviso('No pude 
 })();
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+function vibrar(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+function flota(t){const e=el('b',t,'flota');$('edib').append(e);setTimeout(()=>e.remove(),900)}
+function festejar(){for(let i=0;i<30;i++){const c=el('i',null,'confeti');c.style.cssText='left:'+Math.random()*100+'%;background:hsl('+Math.random()*360+',90%,65%);animation-delay:'+Math.random()*.5+'s';$('up').append(c);setTimeout(()=>c.remove(),2500)}}
+// Modo concentración: bloques de 25 min y 5 de descanso sobre el temporizador por ramo
+let fase='',luz=null;
+async function despierta(){try{luz=await navigator.wakeLock.request('screen')}catch(e){}}
+function cerrarFoco(){$('modo').hidden=true;fase='';if(luz){luz.release().catch(()=>{});luz=null}}
+function foco(){
+if($('modo').hidden)return;if(!d.cronoE){cerrarFoco();return}
+const s=Math.floor((Date.now()-d.cronoE.ini)/1000),p=s%1800,pausa=p>=1500,q=pausa?1800-p:1500-p,f=pausa?'descanso':'foco';
+if(fase&&fase!==f)vibrar([200,100,200]);
+if(fase!==f){fase=f;$('mjefe').innerHTML=dibujoJefe(Math.floor(s/1800)%5)}
+$('mfase').textContent=pausa?'Jefe vencido. Descansa un poco.':'Concéntrate en '+d.cronoE.ramo;
+$('mvida').value=pausa?0:q/15;
+$('mreloj').textContent=String(Math.floor(q/60)).padStart(2,'0')+':'+String(q%60).padStart(2,'0')}
+$('foco').onclick=()=>{if(!d.cronoE)$('cronoE').click();fase='';$('modo').hidden=false;despierta();foco()};
+$('msal').onclick=cerrarFoco;
+$('mfin').onclick=()=>{cerrarFoco();$('cronoE').click()};
+setInterval(foco,1000);
+addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('modo').hidden)despierta()});

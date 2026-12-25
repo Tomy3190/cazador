@@ -43,7 +43,7 @@
 <section class="box"><h2>Últimos 7 días</h2><div class="row" id="barras" style="align-items:flex-end;gap:.3rem;text-align:center;font-size:.8rem"></div></section>
 </div>
 <div id="estudio" hidden>
-<section class="box"><h2>Temporizador por ramo</h2><select id="ramo" aria-label="Ramo"></select><div class="big" id="relojE">00:00</div><button id="cronoE" type="button" class="main">Empezar</button></section>
+<section class="box"><h2>Temporizador por ramo</h2><select id="ramo" aria-label="Ramo"></select><div class="big" id="relojE">00:00</div><button id="cronoE" type="button" class="main">Empezar</button><button id="foco" type="button">Modo concentración</button></section>
 <section class="box"><h2>Esta semana por ramo</h2><ul id="ramos"></ul></section>
 </div>
 <div id="plata" hidden><section class="box"><h2>Presupuesto del mes</h2><input id="tope" type="number" min="0" inputmode="numeric" aria-label="Presupuesto mensual" placeholder="Tu presupuesto en $"><p id="queda"></p><progress id="usado" aria-label="Presupuesto usado"></progress><ul id="cats"></ul></section></div>
@@ -67,6 +67,7 @@
 </div>
 </main>
 <button id="mas" type="button" class="main" aria-label="Anotar algo">+</button>
+<div id="modo" hidden><p id="mfase"></p><div id="mjefe"></div><progress id="mvida" max="100" aria-label="Vida del jefe en este bloque"></progress><div class="big" id="mreloj"></div><button type="button" id="mfin" class="main">Terminar y guardar</button><button type="button" id="msal">Salir sin detener</button></div>
 <div id="toast" role="status" hidden></div>
 <dialog id="rapida"><h2>Anotar</h2><form id="fq" class="grid"><select id="qk" class="w" aria-label="Qué anotas"><option value="estudio">Estudio</option><option value="ejercicio">Entreno</option><option value="gastos">Gasto</option></select><input id="qt" class="w" required placeholder="Descripción" aria-label="Descripción"><input id="qv" class="w" type="number" min="1" required inputmode="numeric" placeholder="Minutos" aria-label="Cantidad"><select id="qc" class="w" aria-label="Categoría" hidden></select><button type="button" id="qx">Cancelar</button><button class="main">Guardar</button></form></dialog>
 <div id="deshacer" class="box row" role="status" hidden style="position:fixed;left:1rem;right:5.5rem;bottom:calc(5rem + env(safe-area-inset-bottom,0px));margin:0;padding:.6rem 1rem;z-index:5"><div id="deshacer-t"></div><button type="button" id="deshacer-b" class="auto main">Deshacer</button></div>
