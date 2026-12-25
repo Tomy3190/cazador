@@ -28,12 +28,13 @@ const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.te
 const btn=(text,fn,cls='auto')=>{const b=el('button',text,cls);b.type='button';b.onclick=fn;return b};
 const hoy=()=>new Date().toLocaleDateString('sv'),num=n=>n.toLocaleString('es-CL');
 
-const IC={lucha:'M14 3h7v7L9 22l-2-5-5-2zM14 10l-4 4',inicio:'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',estudio:'M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v14',ejercicio:'M2 12h2M20 12h2M5 7v10M8 5v14M8 12h8M16 5v14M19 7v10',gastos:'M12 3a9 9 0 100 18 9 9 0 000-18M15 9c-1-2-6-2-6 0s6 2 6 4-5 2-6 0M12 6v12',horario:'M4 6h16v15H4zM4 11h16M8 3v5M16 3v5',premios:'M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7C7 7 7 2 12 7c5-5 5 0 0 0',fuerza:'M13 2L4 14h7l-1 8 10-13h-7z',intelecto:'M9 18h6M10 21h4M12 3a6 6 0 00-3 11v2h6v-2a6 6 0 00-3-11',sabiduria:'M12 3l3 6 6 1-4.5 4 1 7-5.500-3.5L6.500 21l1-7L3 10l6-1z'};
+const IC={mas:'M5 12h.01M12 12h.01M19 12h.01',lucha:'M14 3h7v7L9 22l-2-5-5-2zM14 10l-4 4',inicio:'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',estudio:'M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v14',ejercicio:'M2 12h2M20 12h2M5 7v10M8 5v14M8 12h8M16 5v14M19 7v10',gastos:'M12 3a9 9 0 100 18 9 9 0 000-18M15 9c-1-2-6-2-6 0s6 2 6 4-5 2-6 0M12 6v12',horario:'M4 6h16v15H4zM4 11h16M8 3v5M16 3v5',premios:'M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7C7 7 7 2 12 7c5-5 5 0 0 0',fuerza:'M13 2L4 14h7l-1 8 10-13h-7z',intelecto:'M9 18h6M10 21h4M12 3a6 6 0 00-3 11v2h6v-2a6 6 0 00-3-11',sabiduria:'M12 3l3 6 6 1-4.5 4 1 7-5.500-3.5L6.500 21l1-7L3 10l6-1z'};
 const ico=k=>{const e=el('i');e.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+IC[k]+'"/></svg>';e.style.cssText='display:inline-block;vertical-align:-3px;margin-right:.35rem;color:var(--a2);flex:none';return e};
 const DIAS=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],AV=['#8b5cf6','#2f9e63','#c0473f','#7b4fd0'];
 const pixel=(capa,n=0)=>'<svg width="72" height="72" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="'+capa+'" opacity=".35"/><path d="M18 100c2-26 16-36 32-36s30 10 32 36z" fill="'+capa+'"/><g fill="#d99a45"><circle cx="27" cy="26" r="13"/><circle cx="73" cy="26" r="13"/><ellipse cx="50" cy="46" rx="31" ry="28"/></g><g fill="#ffe3b5"><circle cx="27" cy="26" r="6"/><circle cx="73" cy="26" r="6"/><ellipse cx="50" cy="56" rx="17" ry="13"/></g><g fill="#2a1a10"><circle cx="38" cy="43" r="4.5"/><circle cx="62" cy="43" r="4.5"/><ellipse cx="50" cy="51" rx="6" ry="4"/></g><g fill="#fff"><circle cx="39.5" cy="41.5" r="1.5"/><circle cx="63.5" cy="41.5" r="1.5"/></g><path d="M43 60q7 6 14 0" fill="none" stroke="#2a1a10" stroke-width="2.500" stroke-linecap="round"/><circle cx="50" cy="76" r="5" fill="#ffd34d"/>'+(n>=3?'<path d="M34 20l-2-17 10 8 8-11 8 11 10-8-2 17z" fill="#ffd34d"/>':n>=1?'<path d="M25 30q25-18 50 0" fill="none" stroke="#ffd34d" stroke-width="5"/>':'')+'</svg>';
 const R={estudio:{t:'¿Qué vas a estudiar?',u:'Minutos',k:1,r:'1 XP por minuto. Anotado a mano cuentan hasta 120 min al día; con temporizador no hay ese límite.',m:30},ejercicio:{t:'¿Qué ejercicio?',u:'Minutos',k:2,r:'2 XP por minuto. Anotado a mano cuentan hasta 120 min al día; con cronómetro no hay ese límite.',m:20},gastos:{t:'¿En qué gastaste?',u:'Monto $',r:'5 XP por gasto anotado, hasta 3 gastos al día'}};
-const V={inicio:'Inicio',estudio:'Estudio',ejercicio:'Entreno',gastos:'Gastos',horario:'Horario',lucha:'Lucha',premios:'Premios'};
+const V={inicio:'Inicio',estudio:'Estudio',ejercicio:'Entreno',gastos:'Gastos',horario:'Horario',lucha:'Lucha',premios:'Premios',mas:'Más'};
+const EXTRA=['gastos','horario','premios'];
 let a='inicio';
 const xpDe=(k,x)=>k==='gastos'?5:x.ok?Math.floor(x.v*R[k].k):0;
 const DESDE='2026-12-24';
@@ -142,18 +143,28 @@ const pr=[d.reto,...otros.map(x=>x.pr)].filter(Boolean).sort((a,b)=>b.t-a.t)[0];
 const suma=k=>d[k].filter(x=>x.ok).reduce((s,x)=>s+x.v,0);
 $('logros').textContent='';for(const[t,v,m]of[['Primeros pasos: 100 XP',total(),100],['Cazador constante: racha de 7 días',n,7],['Ratón de biblioteca: 10 horas de estudio',suma('estudio'),600],['En forma: 10 horas de entreno',suma('ejercicio'),600],['Cazamonstruos: vencer 5 enemigos',d.etapa||0,5],['Leyenda: 5.000 XP',total(),5000]]){const li=el('li');li.append(el('span',(v>=m?'🏅 ':'🔒 ')+t),el('b',Math.min(v,m)+'/'+m));$('logros').append(li)}}
 function monedas(){return Math.max(0,total()+Object.values(d.bonos||{}).reduce((s,v)=>s+v,0)+(d.botin||0)-d.canje.reduce((s,x)=>s+x.c,0))}
+const aportes=()=>d.canje.reduce((m,x)=>{if(x.meta)m[x.meta]=(m[x.meta]||0)+x.c;return m},{});
 function premios(){
-const m=monedas();$('monedas').textContent=num(m)+' monedas';$('premios').textContent='';$('canjes').textContent='';
-d.premios.forEach((x,i)=>{const li=el('li'),c=btn('Canjear '+x.c,()=>{const n={t:x.t,c:x.c,f:hoy()};d.canje.unshift(n);save();draw();ofrecer('Canjeaste: '+x.t,()=>{d.canje=d.canje.filter(y=>y.id!==n.id)})},'auto main'),b=btn('✕',()=>{borrar('premios',x)});c.disabled=m<x.c;b.setAttribute('aria-label','Borrar '+x.t);li.append(el('span',x.t),c,b);$('premios').append(li)});
+const m=monedas(),mios=aportes(),otros=filas.filter(x=>x.id!==yo);$('monedas').textContent=num(m)+' monedas';$('premios').textContent='';$('canjes').textContent='';
+const ajenos=otros.flatMap(f=>(Array.isArray(f.pc)?f.pc:[]).map(x=>({id:String(x.id),t:String(x.t).slice(0,60),c:Math.max(1,Number(x.c)||1),tipo:x.tipo,de:String(f.n).slice(0,30)})));
+const gastar=(n,aviso)=>{d.canje.unshift(n);save();draw();ofrecer(aviso,()=>{d.canje=d.canje.filter(y=>y.id!==n.id)})};
+for(const x of [...d.premios,...ajenos]){const li=el('li'),nota=x.de?' (de '+x.de+')':x.tipo?' (compartido)':'';li.style.flexWrap='wrap';
+if(x.tipo==='meta'){const junto=(mios[x.id]||0)+otros.reduce((s,f)=>s+(Number((f.ap||{})[x.id])||0),0),falta=Math.max(0,x.c-junto);
+li.append(el('span','🤝 '+x.t+nota+': '+(falta?num(junto)+' de '+num(x.c):'¡conseguido!')));
+const paso=Math.min(20,falta,m);if(falta){const b=btn('Aportar '+(paso||20),()=>gastar({t:'Aporte: '+x.t,c:paso,f:hoy(),meta:x.id},'Aportaste '+paso+' monedas'),'auto main');b.disabled=!paso;li.append(b)}
+if(!x.de&&(!junto||!falta))li.append(quitar(x))}
+else{const c=btn('Canjear '+x.c,()=>gastar({t:x.t,c:x.c,f:hoy()},'Canjeaste: '+x.t),'auto main');c.disabled=m<x.c;li.append(el('span',x.t+nota),c);if(!x.de)li.append(quitar(x))}
+$('premios').append(li)}
 for(const x of d.canje.slice(0,10)){const li=el('li');li.append(el('span',x.t),el('b',x.f));$('canjes').append(li)}
 vacio($('canjes'),'Todavía no canjeas nada.')}
+function quitar(x){const b=btn('✕',()=>borrar('premios',x));b.setAttribute('aria-label','Borrar '+x.t);return b}
 let antes=null,tt,mio=null,yo=null,enviado='',cola=Promise.resolve();
 const lunes=(i=0)=>{const f=new Date();f.setDate(f.getDate()-(f.getDay()+6)%7-7*i);return f.toLocaleDateString('sv')};
 function sube(){
 if(!mio||!d.unido||!(d.nombre||'').trim())return;
 const t=todo(),entre=(a,b)=>t.filter(o=>o.x.f>=a&&(!b||o.x.f<b)).reduce((s,o)=>s+o.xp,0),hist={};
 for(let i=1;i<=4;i++)hist[lunes(i)]=entre(lunes(i),lunes(i-1));
-const v={n:d.nombre.trim().slice(0,30),av:d.av||0,dia:hoy(),he:d.estudio.filter(x=>x.ok&&x.f===hoy()).reduce((s,x)=>s+x.v,0),an:d.animo||null,pr:d.reto||null,f:d.foto||'',g:d.gremio||'',sem:lunes(),xp:entre(lunes()),tot:total(),est:d.estudio.filter(x=>x.ok&&x.f>=lunes()).reduce((s,x)=>s+x.v,0),hist},j=JSON.stringify(v);
+const v={n:d.nombre.trim().slice(0,30),av:d.av||0,dia:hoy(),he:d.estudio.filter(x=>x.ok&&x.f===hoy()).reduce((s,x)=>s+x.v,0),an:d.animo||null,pr:d.reto||null,f:d.foto||'',pc:d.premios.filter(x=>x.tipo).map(x=>({id:x.id,t:x.t,c:x.c,tipo:x.tipo})),ap:aportes(),g:d.gremio||'',sem:lunes(),xp:entre(lunes()),tot:total(),est:d.estudio.filter(x=>x.ok&&x.f>=lunes()).reduce((s,x)=>s+x.v,0),hist},j=JSON.stringify(v);
 if(j===enviado)return;enviado=j;
 cola=cola.then(()=>mio.set(v)).catch(()=>{enviado='';$('duelo-estado').textContent='No se pudo guardar tu puntaje. Revisa las reglas de Firebase.'})}
 function equipo(){
@@ -200,12 +211,13 @@ premiarRacha();
 sube();
 const xt=total();if(antes!==null&&xt>antes){$('toast').textContent='+'+(xt-antes)+' XP';$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,1600)}antes=xt;
 const v=R[a]?'reg':a;
-for(const k of ['inicio','reg','horario','lucha','premios'])$('v-'+k).hidden=k!==v;
+for(const k of ['inicio','reg','horario','lucha','premios','mas'])$('v-'+k).hidden=k!==v;
 $('titulo').textContent=V[a];$('titulo').prepend(ico(a));
-[...$('nav').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===a));
-(R[a]?registro:{inicio,horario,lucha,premios}[a])()}
+[...$('nav').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===(EXTRA.includes(a)?'mas':a)));
+(R[a]?registro:{inicio,horario,lucha,premios,mas:()=>{}}[a])()}
 function ir(k){a=k;$('f').reset();draw();scrollTo(0,0)}
-for(const k in V){const b=btn(V[k],()=>ir(k),'');b.dataset.k=k;b.replaceChildren(el('span',V[k]));const g=ico(k);g.style.cssText='display:block;height:22px;margin:0 auto';b.prepend(g);$('nav').append(b)}
+for(const k of EXTRA){const b=btn(V[k],()=>ir(k),'box');b.prepend(ico(k));b.style.cssText='display:block;text-align:left;font-size:1.1rem;padding:1.2rem';$('v-mas').append(b)}
+for(const k of ['inicio','estudio','ejercicio','lucha','mas']){const b=btn(V[k],()=>ir(k),'');b.dataset.k=k;b.replaceChildren(el('span',V[k]));const g=ico(k);g.style.cssText='display:block;height:22px;margin:0 auto';b.prepend(g);$('nav').append(b)}
 DIAS.forEach((n,i)=>$('hd').add(new Option(n,i)));
 $('fecha').textContent=new Date().toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long'});
 let tn;$('nombre').value=d.nombre||'';$('nombre').oninput=()=>{d.nombre=$('nombre').value;save();clearTimeout(tn);tn=setTimeout(sube,800)};
@@ -216,6 +228,13 @@ $('archivo').onchange=()=>{const file=$('archivo').files[0];if(!file)return;$('f
 im.onload=()=>{const l=Math.min(im.naturalWidth,im.naturalHeight),c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,256,256);x.imageSmoothingQuality='high';x.drawImage(im,(im.naturalWidth-l)/2,(im.naturalHeight-l)/2,l,l,0,0,256,256);d.foto=c.toDataURL('image/jpeg',.85);URL.revokeObjectURL(url);$('archivo').value='';save();draw()};
 im.onerror=()=>{URL.revokeObjectURL(url);$('archivo').value='';$('fe').textContent='No pude abrir esa imagen. Prueba con una JPG o PNG.'};
 im.src=url};
+const cerrarReinicio=()=>{$('r1').hidden=false;$('r2').hidden=true;$('rt').value='';$('r3').disabled=true};
+$('r1').onclick=()=>{$('r1').hidden=true;$('r2').hidden=false};
+$('r4').onclick=cerrarReinicio;
+$('rt').oninput=()=>$('r3').disabled=$('rt').value.trim().toUpperCase()!=='REINICIAR';
+$('r3').onclick=()=>{Object.assign(d,{estudio:[],ejercicio:[],gastos:[],canje:[],p:{f:0,i:0,v:0},botin:0,gastada:0,etapa:0,niv:1,bonos:{},salud:{}});
+for(const k of ['pelea','jefe','crono','cronoE'])delete d[k];
+antes=0;save();cerrarReinicio();draw();ofrecerAviso('Progreso reiniciado')};
 $('sinfoto').onclick=()=>{delete d.foto;save();draw()};
 const entrenar=(v,c)=>{saldar();d.ejercicio.unshift({t:$('tipo').value,v,f:hoy(),ok:true,...(c&&{c:1})});save();draw()};
 for(const v of [15,30,45,60])$('rapido').append(btn(v+' min',()=>entrenar(v),''));
@@ -229,7 +248,7 @@ $('tope').onchange=()=>{d.tope=+$('tope').value;save();draw()};
 for(const k of ['pasos','km','kcal'])$(k).onchange=()=>{d.salud=d.salud||{};d.salud[hoy()]={...d.salud[hoy()],[k]:+$(k).value};save()};
 $('f').onsubmit=e=>{e.preventDefault();const t=$('texto').value.trim();if(!t)return;saldar();d[a].unshift({t,v:+$('num').value,f:hoy(),ok:false,...(a==='gastos'&&{cat:$('cat').value})});save();e.target.reset();draw()};
 $('fr').onsubmit=e=>{e.preventDefault();const x=$('premio').value.trim();if(!x)return;d.reto={x,t:Date.now()};save();e.target.reset();draw()};
-$('fp').onsubmit=e=>{e.preventDefault();const t=$('pn').value.trim();if(!t)return;d.premios.push({t,c:+$('pc').value});save();e.target.reset();draw()};
+$('fp').onsubmit=e=>{e.preventDefault();const t=$('pn').value.trim();if(!t)return;d.premios.push({t,c:+$('pc').value,...($('ptipo').value&&{tipo:$('ptipo').value})});save();e.target.reset();draw()};
 $('fh').onsubmit=e=>{e.preventDefault();const n=$('hn').value.trim(),i=$('hi').value,f=$('hf').value,dia=+$('hd').value;if(!n)return;
 if(f<=i){$('he').textContent='La hora de término debe ser después del inicio.';return}
 const choca=d.horario.find(c=>c.d===dia&&i<c.f&&f>c.i);$('he').textContent=choca?'Ojo: choca con '+choca.n+'.':'';
@@ -293,7 +312,7 @@ l.forEach((x,i)=>{const li=el('li'),av=el('div');av.innerHTML=pixel(AV[(Number(x
 li.append(el('b',(i+1)+'°'),av,insignia(rangoDe(Number(x.tot)||0),true),el('span',String(x.n).slice(0,30)+(x.id===yo?' (tú)':'')+(x.g?' · Gremio '+String(x.g).slice(0,3):'')),el('b',x.xp+' XP'));if(x.id!==yo){const b=btn('💪',()=>{d.animo={para:x.id,t:Date.now()};save();sube();ofrecerAviso('Ánimo enviado')});b.setAttribute('aria-label','Enviar ánimo');li.append(b)}$('duelo').append(li)});
 for(const x of filas)if(x.id!==yo&&x.an&&x.an.para===yo&&x.an.t>(d.animoVisto||0)){d.animoVisto=x.an.t;save();ofrecerAviso('💪 '+String(x.n).slice(0,30)+' te manda ánimo')}
 aviso(l.length<2?'Todavía falta tu pareja.':'XP ganada desde el lunes.');
-equipo();if(a==='inicio')inicio()},e=>aviso('No pude cargar el ranking ('+e.code+'). Revisa las reglas de Firebase.'))
+equipo();if(a==='inicio')inicio();if(a==='premios')premios()},e=>aviso('No pude cargar el ranking ('+e.code+'). Revisa las reglas de Firebase.'))
 }catch(e){aviso('No pude conectar ('+(e.code||e.message)+').')}
 })();
 

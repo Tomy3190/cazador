@@ -13,10 +13,10 @@
 <progress id="xp" aria-label="Experiencia"></progress><p id="falta"></p><p id="racha"></p><details><summary>Atributos y foto</summary><div id="attr"></div>
 <div class="row" style="margin-top:.6rem;flex-wrap:wrap"><button id="subir" class="auto main" type="button">Subir foto</button><input id="archivo" type="file" accept="image/*" hidden><button id="sinfoto" class="auto" type="button">Quitar foto</button></div><p id="fe" role="alert"></p></details></section>
 <section class="box"><h2>Misión diaria</h2><div id="misiones"></div></section>
+<div class="grid" id="resumen" style="margin-top:.9rem"></div>
 <section class="box"><h2>Duelo semanal</h2><p id="duelo-estado" role="status">Conectando…</p><form id="login" class="grid" hidden><input id="correo" class="w" type="email" required autocomplete="username" placeholder="Correo" aria-label="Correo"><input id="clave" class="w" type="password" required autocomplete="current-password" placeholder="Contraseña" aria-label="Contraseña"><button type="button" id="olvide">Cambiar contraseña</button><button class="main">Entrar</button></form><button type="button" id="unir" class="main" hidden>Unirme al duelo</button><ul id="duelo"></ul><p id="nube" role="status"></p><button type="button" id="salir" class="auto" hidden>Cerrar sesión</button></section>
 <section class="box"><h2>Reto de hoy</h2><p>¿Quién estudia más hoy?</p><ul id="retoh"></ul><p id="premio-t"></p><form id="fr" class="row"><input id="premio" maxlength="60" required placeholder="Premio para quien gane" aria-label="Premio del reto"><button class="auto main">Fijar</button></form></section>
 <section class="box" id="equipo" hidden><h2>Equipo</h2><div id="jefedib"></div><p id="jefe-t"></p><progress id="jefe" aria-label="Vida del jefe compartido"></progress><p id="mision-t"></p><progress id="mision" aria-label="Misión de estudio"></progress><details><summary>Semanas anteriores</summary><ul id="semanas"></ul></details></section>
-<div class="grid" id="resumen" style="margin-top:.9rem"></div>
 <details id="perfil"><summary class="box">Mi perfil: habilidades, logros, gremio y colores</summary>
 <section class="box"><h2>Tus habilidades</h2><div id="radar"></div><details><summary>¿Qué significa cada habilidad?</summary><p>Últimos 7 días, de 0 a 20. Para llegar a 20:</p><ul><li><span><b>Intelecto:</b> estudiar 210 minutos.</span></li><li><span><b>Fuerza:</b> entrenar 140 minutos.</span></li><li><span><b>Vitalidad:</b> sumar 56.000 pasos (se anotan en Entreno).</span></li><li><span><b>Sabiduría:</b> registrar gastos los 7 días.</span></li><li><span><b>Constancia:</b> anotar o completar algo los 7 días.</span></li><li><span><b>Disciplina:</b> estudiar 30 min o entrenar 20 min los 7 días.</span></li></ul></details></section>
 <section class="box" id="xpact"></section>
@@ -24,8 +24,13 @@
 <details class="box"><summary>Experiencia recolectada</summary><ul id="historial"></ul></details>
 <section class="box"><h2>Gremios</h2><div class="grid" style="text-align:center"><div><div id="escUSM"></div><p>Gremio USM<br><b id="gxpUSM"></b></p><button type="button" id="elUSM">Elegir</button></div><div><div id="escUDP"></div><p>Gremio UDP<br><b id="gxpUDP"></b></p><button type="button" id="elUDP">Elegir</button></div></div></section>
 <section class="box"><h2>Colores</h2><div class="row" id="paletas" style="justify-content:flex-start"></div></section>
+<details class="box"><summary>Opciones avanzadas</summary>
+<p>Reiniciar borra registros, XP, nivel, monedas, atributos, datos de salud y jefes vencidos. No se puede deshacer.</p>
+<button type="button" id="r1">Reiniciar progreso</button>
+<div id="r2" hidden><p>Para confirmar, escribe REINICIAR.</p><input id="rt" autocomplete="off" aria-label="Escribe REINICIAR"><button type="button" id="r3" class="main" disabled>Borrar mi progreso</button><button type="button" id="r4">Cancelar</button></div></details>
 </details>
 </div>
+<div id="v-mas" hidden></div>
 <div id="v-reg" hidden>
 <section class="box"><div class="big" id="total"></div><p id="regla"></p>
 <form id="f" class="grid"><input id="texto" class="w" required aria-label="Descripción"><select id="cat" class="w" aria-label="Categoría"><option>Comida</option><option>Transporte</option><option>Universidad</option><option>Ocio</option><option>Otros</option></select><input id="num" type="number" min="1" step="any" required inputmode="decimal"><button class="main">Agregar</button></form></section>
@@ -55,7 +60,7 @@
 <div id="v-premios" hidden>
 <section class="box hero"><div class="big" id="monedas"></div><p>Ganas 1 moneda por cada XP.</p></section>
 <section class="box"><ul id="premios"></ul></section>
-<section class="box"><form id="fp" class="grid"><input id="pn" class="w" required placeholder="Nueva recompensa" aria-label="Recompensa"><input id="pc" type="number" min="1" required placeholder="Precio" aria-label="Precio"><button class="main">Crear</button></form></section>
+<section class="box"><form id="fp" class="grid"><input id="pn" class="w" required placeholder="Nueva recompensa" aria-label="Recompensa"><input id="pc" type="number" min="1" required placeholder="Precio" aria-label="Precio"><select id="ptipo" class="w" aria-label="Para quién"><option value="">Para mí</option><option value="dos">Para los dos (cada uno lo canjea)</option><option value="meta">Meta en pareja (juntan monedas)</option></select><button class="main w">Crear</button></form></section>
 <section class="box"><h2>Canjeadas</h2><ul id="canjes"></ul></section>
 </div>
 </main>
