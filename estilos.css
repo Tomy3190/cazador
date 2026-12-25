@@ -57,3 +57,4 @@ button,input,select{border-radius:999px}button.box{border-radius:1.4rem}#mas{bor
 #perfil>summary{list-style-position:inside}#edib svg{width:100%;max-width:17rem}#jefedib svg{display:block;margin:auto;width:9rem}
 .golpe{animation:golpe .35s}@keyframes golpe{25%{transform:translateX(-9px);filter:brightness(2)}60%{transform:translateX(7px)}}@media (prefers-reduced-motion:reduce){.golpe{animation:none}}
 nav button span{visibility:visible;font-size:.8rem}nav button{min-height:3.6rem}
+#pj>summary{list-style-position:inside}

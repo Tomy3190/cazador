@@ -13,11 +13,13 @@
 <progress id="xp" aria-label="Experiencia"></progress><p id="falta"></p><p id="racha"></p><details><summary>Atributos y foto</summary><div id="attr"></div>
 <div class="row" style="margin-top:.6rem;flex-wrap:wrap"><button id="subir" class="auto main" type="button">Subir foto</button><input id="archivo" type="file" accept="image/*" hidden><button id="sinfoto" class="auto" type="button">Quitar foto</button></div><p id="fe" role="alert"></p></details></section>
 <section class="box"><h2>Misión diaria</h2><div id="misiones"></div></section>
-<div class="grid" id="resumen" style="margin-top:.9rem"></div>
+<div hidden class="grid" id="resumen" style="margin-top:.9rem"></div>
+<details id="pj"><summary class="box">Duelo y reto en pareja</summary>
 <section class="box"><h2>Duelo semanal</h2><p id="duelo-estado" role="status">Conectando…</p><form id="login" class="grid" hidden><input id="correo" class="w" type="email" required autocomplete="username" placeholder="Correo" aria-label="Correo"><input id="clave" class="w" type="password" required autocomplete="current-password" placeholder="Contraseña" aria-label="Contraseña"><button type="button" id="olvide">Cambiar contraseña</button><button class="main">Entrar</button></form><button type="button" id="unir" class="main" hidden>Unirme al duelo</button><ul id="duelo"></ul><p id="nube" role="status"></p><button type="button" id="salir" class="auto" hidden>Cerrar sesión</button></section>
 <section class="box"><h2>Reto de hoy</h2><p>¿Quién estudia más hoy?</p><ul id="retoh"></ul><p id="premio-t"></p><form id="fr" class="row"><input id="premio" maxlength="60" required placeholder="Premio para quien gane" aria-label="Premio del reto"><button class="auto main">Fijar</button></form></section>
 <section class="box" id="equipo" hidden><h2>Equipo</h2><div id="jefedib"></div><p id="jefe-t"></p><progress id="jefe" aria-label="Vida del jefe compartido"></progress><p id="mision-t"></p><progress id="mision" aria-label="Misión de estudio"></progress><details><summary>Semanas anteriores</summary><ul id="semanas"></ul></details></section>
-<details id="perfil"><summary class="box">Mi perfil: habilidades, logros, gremio y colores</summary>
+</details>
+<details id="perfil"><summary class="box">Mi perfil</summary>
 <section class="box"><h2>Tus habilidades</h2><div id="radar"></div><details><summary>¿Qué significa cada habilidad?</summary><p>Últimos 7 días, de 0 a 20. Para llegar a 20:</p><ul><li><span><b>Intelecto:</b> estudiar 210 minutos.</span></li><li><span><b>Fuerza:</b> entrenar 140 minutos.</span></li><li><span><b>Vitalidad:</b> sumar 56.000 pasos (se anotan en Entreno).</span></li><li><span><b>Sabiduría:</b> registrar gastos los 7 días.</span></li><li><span><b>Constancia:</b> anotar o completar algo los 7 días.</span></li><li><span><b>Disciplina:</b> estudiar 30 min o entrenar 20 min los 7 días.</span></li></ul></details></section>
 <section class="box" id="xpact"></section>
 <details class="box"><summary>Logros</summary><ul id="logros"></ul></details>
