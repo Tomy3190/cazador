@@ -12,6 +12,7 @@
 <section class="box hero"><div class="row"><button id="avatar" class="auto big" aria-label="Cambiar personaje"></button><div><input id="nombre" aria-label="Nombre" placeholder="Nombre de tu héroe"><p id="nivel"></p></div><div class="big auto" id="rango" style="flex:none" aria-label="Rango"></div></div>
 <progress id="xp" aria-label="Experiencia"></progress><p id="falta"></p><p id="racha"></p><details><summary>Atributos y foto</summary><div id="attr"></div>
 <div class="row" style="margin-top:.6rem;flex-wrap:wrap"><button id="subir" class="auto main" type="button">Subir foto</button><input id="archivo" type="file" accept="image/*" hidden><button id="sinfoto" class="auto" type="button">Quitar foto</button></div><p id="fe" role="alert"></p></details></section>
+<section class="box" id="prox"></section>
 <section class="box"><h2>Misión diaria</h2><div id="misiones"></div></section>
 <div hidden class="grid" id="resumen" style="margin-top:.9rem"></div>
 <details id="pj"><summary class="box">Duelo y reto en pareja</summary>
@@ -40,11 +41,13 @@
 <section class="box"><h2>Registro rápido</h2><select id="tipo" aria-label="Tipo de entreno"><option>Pesas</option><option>Correr</option><option>Caminata</option><option>Bicicleta</option><option>En casa</option><option>Deporte</option></select><p>¿Cuánto entrenaste?</p><div class="row" id="rapido"></div></section>
 <section class="box"><h2>Cronómetro</h2><div class="big" id="reloj">00:00</div><button id="crono" type="button" class="main">Empezar</button></section>
 <section class="box"><h2>Datos de salud de hoy</h2><p>Cópialos desde la app de tu teléfono.</p><div class="grid"><input id="pasos" type="number" min="0" placeholder="Pasos" aria-label="Pasos"><input id="km" type="number" min="0" step="any" placeholder="Kilómetros" aria-label="Kilómetros"><input id="kcal" type="number" min="0" placeholder="Calorías" aria-label="Calorías"></div></section>
+<section class="box"><h2>Mis rutinas</h2><form id="frt" class="grid"><input id="rt-r" class="w" required maxlength="30" placeholder="Rutina (ej: Pierna)" aria-label="Rutina"><input id="rt-e" class="w" required maxlength="40" placeholder="Ejercicio" aria-label="Ejercicio"><input id="rt-s" type="number" min="1" max="20" required placeholder="Series" aria-label="Series"><input id="rt-n" type="number" min="1" max="100" required placeholder="Repeticiones" aria-label="Repeticiones"><input id="rt-k" type="number" min="0" step="0.5" required placeholder="Peso kg" aria-label="Peso en kilos"><button class="main w">Guardar</button></form><div id="rutinas"></div></section>
 <section class="box"><h2>Últimos 7 días</h2><div class="row" id="barras" style="align-items:flex-end;gap:.3rem;text-align:center;font-size:.8rem"></div></section>
 </div>
 <div id="estudio" hidden>
 <section class="box"><h2>Temporizador por ramo</h2><select id="ramo" aria-label="Ramo"></select><div class="big" id="relojE">00:00</div><button id="cronoE" type="button" class="main">Empezar</button><button id="foco" type="button">Modo concentración</button></section>
-<section class="box"><h2>Esta semana por ramo</h2><ul id="ramos"></ul></section>
+<section class="box"><h2>Esta semana por ramo</h2><p>Escribe tu meta en horas para cada ramo.</p><ul id="ramos"></ul></section>
+<section class="box"><h2 id="pr-h">Próximas pruebas</h2><ul id="pruebas"></ul><form id="fpr" class="grid"><select id="pr-r" class="w" aria-label="Ramo"></select><select id="pr-t" aria-label="Tipo de prueba"></select><input id="pr-f" type="date" required aria-label="Fecha"><button class="main w">Anotar</button></form></section>
 </div>
 <div id="plata" hidden><section class="box"><h2>Presupuesto del mes</h2><input id="tope" type="number" min="0" inputmode="numeric" aria-label="Presupuesto mensual" placeholder="Tu presupuesto en $"><p id="queda"></p><progress id="usado" aria-label="Presupuesto usado"></progress><ul id="cats"></ul></section></div>
 <section class="box"><ul id="lista"></ul></section>
