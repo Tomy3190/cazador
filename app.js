@@ -30,7 +30,8 @@ const hoy=()=>new Date().toLocaleDateString('sv'),num=n=>n.toLocaleString('es-CL
 
 const IC={mas:'M5 12h.01M12 12h.01M19 12h.01',lucha:'M14 3h7v7L9 22l-2-5-5-2zM14 10l-4 4',inicio:'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',estudio:'M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v14',ejercicio:'M2 12h2M20 12h2M5 7v10M8 5v14M8 12h8M16 5v14M19 7v10',gastos:'M12 3a9 9 0 100 18 9 9 0 000-18M15 9c-1-2-6-2-6 0s6 2 6 4-5 2-6 0M12 6v12',horario:'M4 6h16v15H4zM4 11h16M8 3v5M16 3v5',premios:'M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7C7 7 7 2 12 7c5-5 5 0 0 0',fuerza:'M13 2L4 14h7l-1 8 10-13h-7z',intelecto:'M9 18h6M10 21h4M12 3a6 6 0 00-3 11v2h6v-2a6 6 0 00-3-11',sabiduria:'M12 3l3 6 6 1-4.5 4 1 7-5.500-3.5L6.500 21l1-7L3 10l6-1z'};
 const ico=k=>{const e=el('i');e.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+IC[k]+'"/></svg>';e.style.cssText='display:inline-block;vertical-align:-3px;margin-right:.35rem;color:var(--a2);flex:none';return e};
-const DIAS=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],AV=['#8b5cf6','#2f9e63','#c0473f','#7b4fd0'];
+const DIAS=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],AV=['img/av1.webp','img/av2.webp','img/av3.webp','img/av4.webp'];
+const cara=(i,t=72)=>`<img class="cara" src="${AV[(Number(i)||0)%AV.length]||AV[0]}" width="${t}" height="${t}" alt="Avatar">`;
 const pixel=(capa,n=0)=>'<svg width="72" height="72" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="'+capa+'" opacity=".35"/><path d="M18 100c2-26 16-36 32-36s30 10 32 36z" fill="'+capa+'"/><g fill="#d99a45"><circle cx="27" cy="26" r="13"/><circle cx="73" cy="26" r="13"/><ellipse cx="50" cy="46" rx="31" ry="28"/></g><g fill="#ffe3b5"><circle cx="27" cy="26" r="6"/><circle cx="73" cy="26" r="6"/><ellipse cx="50" cy="56" rx="17" ry="13"/></g><g fill="#2a1a10"><circle cx="38" cy="43" r="4.5"/><circle cx="62" cy="43" r="4.5"/><ellipse cx="50" cy="51" rx="6" ry="4"/></g><g fill="#fff"><circle cx="39.5" cy="41.5" r="1.5"/><circle cx="63.5" cy="41.5" r="1.5"/></g><path d="M43 60q7 6 14 0" fill="none" stroke="#2a1a10" stroke-width="2.500" stroke-linecap="round"/><circle cx="50" cy="76" r="5" fill="#ffd34d"/>'+(n>=3?'<path d="M34 20l-2-17 10 8 8-11 8 11 10-8-2 17z" fill="#ffd34d"/>':n>=1?'<path d="M25 30q25-18 50 0" fill="none" stroke="#ffd34d" stroke-width="5"/>':'')+'</svg>';
 const R={estudio:{t:'¿Qué vas a estudiar?',u:'Minutos',k:1,r:'1 XP por minuto. Anotado a mano cuentan hasta 120 min al día; con temporizador no hay ese límite.',m:30},ejercicio:{t:'¿Qué ejercicio?',u:'Minutos',k:2,r:'2 XP por minuto. Anotado a mano cuentan hasta 120 min al día; con cronómetro no hay ese límite.',m:20},gastos:{t:'¿En qué gastaste?',u:'Monto $',r:'5 XP por gasto anotado, hasta 3 gastos al día'}};
 const V={inicio:'Inicio',estudio:'Estudio',ejercicio:'Entreno',gastos:'Gastos',horario:'Horario',lucha:'Lucha',premios:'Premios',mas:'Más'};
@@ -48,7 +49,7 @@ extras();
 let xp=total(),n=1;while(xp>=n*100){xp-=n*100;n++}
 for(const g of ['USM','UDP']){const mio=d.gremio===g,bt=$('el'+g),m=filas.filter(x=>x.g===g&&x.id!==yo);if(mio)m.push({n:(d.nombre||'Tú'),tot:total()});
 $('gxp'+g).textContent=m.length?num(m.reduce((t,x)=>t+(Number(x.tot)||0),0))+' XP ('+m.map(x=>String(x.n).slice(0,30)).join(', ')+')':'Sin integrantes';bt.textContent=mio?'Tu gremio ✓':'Elegir';bt.className=mio?'main':'';bt.setAttribute('aria-pressed',mio);bt.onclick=()=>{d.gremio=g;save();draw()}}
-$('avatar').innerHTML=pixel(AV[(d.av||0)%AV.length],Math.min(5,Math.floor((n-1)/5)));
+$('avatar').innerHTML=cara(d.av);
 if(d.foto){const im=el('img');im.src=d.foto;im.alt='';im.width=im.height=72;im.style.cssText='display:block;object-fit:cover;border-radius:12px';$('avatar').replaceChildren(im)}
 $('sinfoto').hidden=!d.foto;$('nivel').textContent='Nivel '+n+', '+num(total())+' XP en total';$('rango').replaceChildren(insignia(Math.min(5,Math.floor((n-1)/5))));
 $('xp').max=n*100;$('xp').value=xp;$('falta').textContent='Faltan '+(n*100-xp)+' XP para el nivel '+(n+1);
@@ -196,7 +197,7 @@ const pe=d.pelea,et=d.etapa||0,[nom,col]=MON[et%5],max=60+et*35,yo=datos();
 const energia=Math.max(0,todo().length-(d.gastada||0));
 $('en').textContent=nom+', nivel '+(et+1);
 $('edib').innerHTML=dibujoJefe(et);
-$('yodib').innerHTML=pixel(AV[(d.av||0)%AV.length]);if(d.foto)$('yodib').replaceChildren(retrato(d.foto,72));
+$('yodib').innerHTML=cara(d.av);if(d.foto)$('yodib').replaceChildren(retrato(d.foto,72));
 const ev=pe?pe.e:max,yv=pe?pe.y:yo.vida;
 $('ev').max=max;$('ev').value=ev;$('evt').textContent=ev+' / '+max;$('yv').max=yo.vida;$('yv').value=yv;$('yvt').textContent=yv+' / '+yo.vida;
 $('acc').textContent='';
@@ -286,7 +287,7 @@ $('fq').onsubmit=e=>{e.preventDefault();const k=$('qk').value,t=$('qt').value.tr
 const DEF={USM:'img/usm.webp',UDP:'img/udp.webp'};
 for(const g of ['USM','UDP']){const im=el('img');im.src=DEF[g];im.alt='Escudo del Gremio '+g;im.style.cssText='display:block;margin:0 auto .4rem;width:100%;max-width:9.5rem;height:8.5rem;object-fit:contain';$('esc'+g).replaceChildren(im)}
 const tema=()=>{document.documentElement.dataset.pal=d.tema||'morado';[...$('paletas').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===(d.tema||'morado')))};
-for(const[p,c]of[['morado','#b58cff'],['azul','#4cc3ff'],['verde','#4fdca4'],['rosa','#ff8ac2']]){const b=btn('',()=>{d.tema=p;save();tema()},'');b.dataset.p=p;b.style.background=c;b.setAttribute('aria-label','Color '+p);$('paletas').append(b)}
+for(const[p,c]of[['morado','#b58cff'],['azul','#4cc3ff'],['verde','#4fdca4'],['rosa','#ff8ac2'],['amarillo','#ffd43b']]){const b=btn('',()=>{d.tema=p;save();tema()},'');b.dataset.p=p;b.style.background=c;b.setAttribute('aria-label','Color '+p);$('paletas').append(b)}
 tema();
 draw();
 const cargar=m=>new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://www.gstatic.com/firebasejs/13.5.0/firebase-'+m+'-compat.js';s.onload=ok;s.onerror=()=>no(Error('sin conexión'));document.head.append(s)});
@@ -333,7 +334,7 @@ db.collection('ranking').onSnapshot(snap=>{
 filas=snap.docs.map(x=>({...x.data(),id:x.id})).filter(x=>x.n);
 const l=filas.map(x=>({...x,xp:x.sem===lunes()?Number(x.xp)||0:0})).sort((p,q)=>q.xp-p.xp);
 $('duelo').textContent='';
-l.forEach((x,i)=>{const li=el('li'),av=el('div');av.innerHTML=pixel(AV[(Number(x.av)||0)%AV.length]||AV[0]);av.firstChild.setAttribute('width',40);av.firstChild.setAttribute('height',40);if(String(x.f||'').startsWith('data:image/jpeg;base64,'))av.replaceChildren(retrato(x.f,40));
+l.forEach((x,i)=>{const li=el('li'),av=el('div');av.innerHTML=cara(x.av,40);av.firstChild.setAttribute('width',40);av.firstChild.setAttribute('height',40);if(String(x.f||'').startsWith('data:image/jpeg;base64,'))av.replaceChildren(retrato(x.f,40));
 li.append(el('b',(i+1)+'°'),av,insignia(rangoDe(Number(x.tot)||0),true),el('span',String(x.n).slice(0,30)+(x.id===yo?' (tú)':'')+(x.g?' · Gremio '+String(x.g).slice(0,3):'')),el('b',x.xp+' XP'));if(x.id!==yo){const b=btn('💪',()=>{d.animo={para:x.id,t:Date.now()};save();sube();ofrecerAviso('Ánimo enviado')});b.setAttribute('aria-label','Enviar ánimo');li.append(b)}$('duelo').append(li)});
 for(const x of filas)if(x.id!==yo&&x.an&&x.an.para===yo&&x.an.t>(d.animoVisto||0)){d.animoVisto=x.an.t;save();ofrecerAviso('💪 '+String(x.n).slice(0,30)+' te manda ánimo')}
 aviso(l.length<2?'Todavía falta tu pareja.':'XP ganada desde el lunes.');
