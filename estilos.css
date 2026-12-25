@@ -67,3 +67,5 @@ dialog{overflow:hidden}.confeti{position:absolute;top:-10px;width:8px;height:12p
 .cara{display:block;border-radius:14px;object-fit:cover;max-width:100%}
 #avatar{background:radial-gradient(circle,color-mix(in srgb,var(--a) 35%,transparent),transparent 70%);border:0;box-shadow:none;padding:0;border-radius:0;width:6.5rem;height:6.5rem;overflow:visible;flex:none}
 #avatar .cara{width:100%;height:100%}.cara{border-radius:0;object-fit:contain;-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-image:linear-gradient(#000 85%,transparent)}
+#mascota{display:flex;align-items:center;gap:.8rem}#mascota>div{flex:1;min-width:0}#mascota input{width:100%}#perro{background:none;border:0;box-shadow:none;padding:0;width:7rem;flex:none}#perro img{display:block;width:100%}
+.salta{animation:salta .5s}@keyframes salta{40%{transform:translateY(-14px) rotate(-4deg)}}@media (prefers-reduced-motion:reduce){.salta{animation:none}}
